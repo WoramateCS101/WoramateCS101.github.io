@@ -3,79 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio - [ชื่อ-นามสกุล]</title>
+    <title>Portfolio - วรเมธ ทะวงษา (กาฟิว)</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --pink-main: #d87a98;
+            --pink-soft: #f6c6d4;
+            --pink-light: #fff0f4;
+            --gold-main: #d4a373;
+            --gold-light: #f3e0c8;
+            --rose-gold-grad: linear-gradient(135deg, #e07a9c 0%, #d4a373 100%);
+            --text-dark: #4a353d;
+            --text-muted: #826972;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Noto Sans Thai', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
-            background: linear-gradient(135deg, #eef2f5 0%, #e0e7ef 100%);
+            background: linear-gradient(135deg, #fff5f7 0%, #fae6ec 45%, #f7ece1 100%);
             min-height: 100vh;
-            color: #333;
+            color: var(--text-dark);
             line-height: 1.6;
             padding: 40px 20px;
+            position: relative;
+            overflow-x: hidden;
         }
+
+        /* ประกายแสง / ฟองกลมละมุนๆ ลอยพื้นหลัง */
+        .bg-blobs {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(55px);
+            opacity: 0.45;
+            animation: floatBlob 10s ease-in-out infinite alternate;
+        }
+        .blob-1 {
+            width: 300px;
+            height: 300px;
+            background: #f8b4c9;
+            top: -80px;
+            left: -80px;
+        }
+        .blob-2 {
+            width: 280px;
+            height: 280px;
+            background: #ebd0b0;
+            bottom: -60px;
+            right: -60px;
+            animation-delay: 2s;
+        }
+        .blob-3 {
+            width: 200px;
+            height: 200px;
+            background: #f6cedb;
+            top: 45%;
+            left: 55%;
+            animation-delay: 4s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(25px, -25px) scale(1.08); }
+        }
+
+        /* ประกายดาวเล็กๆ */
+        .sparkle {
+            position: fixed;
+            color: var(--gold-main);
+            font-size: 1.1rem;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+        .s1 { top: 12%; left: 8%; animation-delay: 0s; }
+        .s2 { top: 20%; right: 10%; font-size: 1.4rem; animation-delay: 1s; color: var(--pink-main); }
+        .s3 { bottom: 18%; left: 12%; font-size: 0.9rem; animation-delay: 1.8s; }
+        .s4 { bottom: 15%; right: 15%; animation-delay: 0.6s; color: var(--pink-main); }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.85) rotate(0deg); }
+            50% { opacity: 0.85; transform: scale(1.2) rotate(18deg); }
+        }
+
         .container {
-            max-width: 960px;
+            position: relative;
+            z-index: 1;
+            max-width: 980px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 310px 1fr;
-            gap: 24px;
+            grid-template-columns: 320px 1fr;
+            gap: 26px;
             align-items: start;
         }
 
+        /* การ์ดสไตล์กระจกฝ้าชมพูทอง */
         .card {
-            background: #ffffff;
-            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(212, 163, 115, 0.28);
+            border-radius: 24px;
             padding: 28px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+            box-shadow: 0 12px 32px rgba(216, 122, 152, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.7s ease both;
+        }
+        .card:nth-child(2) { animation-delay: 0.12s; }
+        .card:nth-child(3) { animation-delay: 0.24s; }
+
+        /* แสงวิบวับพาดผ่านการ์ดตอน Hover */
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255, 245, 235, 0.55), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.65s ease;
+            pointer-events: none;
+        }
+        .card:hover::after {
+            left: 140%;
         }
         .card:hover {
-            transform: translateY(-8px) scale(1.01);
-            box-shadow: 0 18px 35px rgba(43, 88, 118, 0.14);
+            transform: translateY(-8px) scale(1.012);
+            border-color: rgba(212, 163, 115, 0.65);
+            box-shadow: 0 20px 40px rgba(216, 122, 152, 0.2), 0 0 18px rgba(212, 163, 115, 0.15);
         }
 
-  
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* การ์ดด้านซ้าย */
         .left-card {
             text-align: center;
         }
         .student-id {
             display: inline-block;
-            background: #e8f0fe;
-            color: #2b5876;
-            font-size: 0.9rem;
-            font-weight: 700;
-            padding: 6px 16px;
-            border-radius: 20px;
-            margin-bottom: 20px;
+            background: var(--rose-gold-grad);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 7px 18px;
+            border-radius: 30px;
+            margin-bottom: 24px;
             letter-spacing: 0.5px;
-            transition: transform 0.25s ease, background-color 0.25s ease;
+            box-shadow: 0 5px 15px rgba(216, 122, 152, 0.3);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
         .student-id:hover {
             transform: scale(1.06);
-            background-color: #d6e4ff;
+            box-shadow: 0 8px 20px rgba(212, 163, 115, 0.4);
         }
-        .profile-img-wrapper {
-            width: 164px;
-            height: 164px;
+
+        /* วงแหวนโรสโกลด์หมุนรอบรูปโปรไฟล์ */
+        .avatar-ring {
+            position: relative;
+            width: 180px;
+            height: 180px;
             margin: 0 auto 22px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 4px solid #f0f4f8;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
-            background-color: #dbe3eb;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease;
         }
-        .profile-img-wrapper:hover {
-            transform: scale(1.08) rotate(2deg);
-            border-color: #2b5876;
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #e07a9c, #f3e0c8, #d4a373, #f6c6d4, #e07a9c);
+            animation: spinRing 6s linear infinite;
+            box-shadow: 0 8px 24px rgba(216, 122, 152, 0.25);
+        }
+        @keyframes spinRing {
+            to { transform: rotate(360deg); }
+        }
+        .profile-img-wrapper {
+            position: relative;
+            width: 168px;
+            height: 168px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #fff8f9;
+            background-color: #f6e6ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .avatar-ring:hover .profile-img-wrapper {
+            transform: scale(1.05);
         }
         .profile-img-wrapper img {
             width: 100%;
@@ -83,179 +227,234 @@
             object-fit: cover;
         }
 
-
+        /* กล่อง About Me */
         .about-box {
-            background: linear-gradient(145deg, #f8fafc, #eef4f9);
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid #2b5876;
+            background: linear-gradient(145deg, rgba(255, 245, 248, 0.9), rgba(252, 243, 232, 0.85));
+            border: 1px solid rgba(212, 163, 115, 0.35);
+            border-top: 4px solid transparent;
+            border-image: var(--rose-gold-grad) 1;
             border-radius: 16px;
             padding: 18px 16px;
             text-align: left;
-            position: relative;
             transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
         }
         .about-box:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 18px rgba(43, 88, 118, 0.1);
+            box-shadow: 0 10px 20px rgba(216, 122, 152, 0.14);
         }
         .about-badge {
             display: inline-block;
             font-size: 0.78rem;
             font-weight: 700;
-            color: #2b5876;
-            letter-spacing: 1px;
+            background: var(--rose-gold-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 0.8px;
             text-transform: uppercase;
             margin-bottom: 8px;
         }
         .about-text {
             font-size: 0.92rem;
-            color: #475569;
-            line-height: 1.65;
+            color: var(--text-muted);
+            line-height: 1.7;
         }
 
-  
+        /* คอลัมน์ขวา */
         .right-column {
             display: flex;
             flex-direction: column;
             gap: 24px;
         }
         .header-card h1 {
-            font-size: 2rem;
-            color: #1f2937;
-            margin-bottom: 4px;
+            font-size: 2.15rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #b85678 0%, #d4a373 60%, #c96989 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
         }
         .header-card .subtitle {
             font-size: 1rem;
-            color: #6b7280;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
-        .section-title {
-            font-size: 1.15rem;
-            color: #2b5876;
-            margin-bottom: 16px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid #f0f2f5;
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #e07a9c;
+            display: inline-block;
+            box-shadow: 0 0 0 0 rgba(224, 122, 156, 0.7);
+            animation: pulseDot 2s infinite;
+        }
+        @keyframes pulseDot {
+            0% { box-shadow: 0 0 0 0 rgba(224, 122, 156, 0.65); }
+            70% { box-shadow: 0 0 0 8px rgba(224, 122, 156, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(224, 122, 156, 0); }
         }
 
-  
+        .section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #b85678;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(212, 163, 115, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .section-title::before {
+            content: '✦';
+            color: var(--gold-main);
+            font-size: 1rem;
+        }
+
+        /* แท็กทักษะ */
         .skills-list {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 11px;
         }
         .skill-tag {
-            background-color: #f0f4f8;
-            color: #334155;
-            padding: 8px 16px;
-            border-radius: 20px;
+            background: linear-gradient(145deg, #fff5f8, #fdf3ea);
+            color: #8f4760;
+            border: 1px solid rgba(212, 163, 115, 0.35);
+            padding: 8px 18px;
+            border-radius: 25px;
             font-size: 0.9rem;
             font-weight: 500;
             cursor: default;
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+            transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .skill-tag:hover {
-            transform: translateY(-5px) scale(1.06);
-            background-color: #2b5876;
+            transform: translateY(-5px) scale(1.07);
+            background: var(--rose-gold-grad);
             color: #ffffff;
-            box-shadow: 0 6px 14px rgba(43, 88, 118, 0.25);
+            border-color: transparent;
+            box-shadow: 0 8px 18px rgba(216, 122, 152, 0.32);
         }
 
-   
+        /* ไทม์ไลน์การศึกษา */
         .timeline-item {
             position: relative;
-            padding: 10px 14px 10px 22px;
-            margin-bottom: 10px;
-            border-left: 2px solid #cbd5e1;
-            border-radius: 0 10px 10px 0;
+            padding: 12px 16px 12px 24px;
+            margin-bottom: 12px;
+            border-left: 2.5px solid #ecc6d2;
+            border-radius: 0 12px 12px 0;
             transition: transform 0.25s ease, background-color 0.25s ease, border-left-color 0.25s ease;
         }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
         .timeline-item:hover {
-            transform: translateX(6px);
-            background-color: #f8fafc;
-            border-left-color: #2b5876;
+            transform: translateX(8px);
+            background: linear-gradient(90deg, rgba(255, 240, 244, 0.8), rgba(253, 243, 232, 0.4));
+            border-left-color: var(--gold-main);
         }
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -6px;
-            top: 16px;
-            width: 10px;
-            height: 10px;
+            left: -7px;
+            top: 18px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
-            background-color: #2b5876;
+            background: var(--rose-gold-grad);
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 3px rgba(216, 122, 152, 0.18);
             transition: transform 0.25s ease;
         }
         .timeline-item:hover::before {
             transform: scale(1.3);
         }
         .timeline-item h3 {
-            font-size: 1rem;
-            color: #1f2937;
+            font-size: 1.02rem;
+            color: var(--text-dark);
+            margin-bottom: 2px;
         }
         .timeline-item p {
             font-size: 0.9rem;
-            color: #6b7280;
+            color: var(--text-muted);
         }
-
 
         @media (max-width: 768px) {
             .container {
                 grid-template-columns: 1fr;
+            }
+            .header-card h1 {
+                font-size: 1.8rem;
             }
         }
     </style>
 </head>
 <body>
 
+    <!-- พื้นหลังลูกเล่นละมุนๆ -->
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✧</div>
+    <div class="sparkle s3">✦</div>
+    <div class="sparkle s4">✧</div>
+
     <div class="container">
-        <!-- กล่องด้านซ้าย: รหัสนักศึกษา -> รูป -> About Me  -->
+        <!-- กล่องด้านซ้าย: รหัสนักศึกษา -> รูป -> About Me -->
         <aside class="card left-card">
-            <div class="student-id">รหัสนักศึกษา: [68040249101]</div>
-            
-            <div class="profile-img-wrapper">
-                <!-- นำรูปมาวางในโฟลเดอร์เดียวกับไฟล์นี้ แล้วแก้ชื่อไฟล์ profile.jpg <img src="profile.jpg" -->
-                <img src="profile.jpg" alt="รูปโปรไฟล์">
+            <div class="student-id">รหัสนักศึกษา: 68040249101</div>
+
+            <div class="avatar-ring">
+                <div class="profile-img-wrapper">
+                    <!-- นำรูปมาวางในโฟลเดอร์เดียวกับไฟล์นี้ แล้วตั้งชื่อ profile.jpg -->
+                    <img src="profile.jpg" alt="รูปโปรไฟล์ วรเมธ ทะวงษา">
+                </div>
             </div>
 
             <div class="about-box">
-                <!-- แก้ข้อมูลส่วนตัว -->
                 <div class="about-badge">✨ About Me / เกี่ยวกับฉัน</div>
                 <p class="about-text">
-                    สวัสดีครับ ชื่อ [กาฟิว] เป็นนักศึกษาที่ชอบเรียนรู้เทคโนโลยีใหม่ๆ 
-                    สนุกกับการเขียนโค้ด แก้ปัญหา และลงมือทำสิ่งต่างๆ เพื่อพัฒนาตัวเองอยู่เสมอ อยากนอน
+                    สวัสดีครับ ชื่อ กาฟิว เป็นนักศึกษาที่ชอบเรียนรู้เทคโนโลยีใหม่ๆ 
+                    สนุกกับการเขียนโค้ด แก้ปัญหา และลงมือทำสิ่งต่างๆ เพื่อพัฒนาตัวเองอยู่เสมอ
                 </p>
             </div>
         </aside>
 
-
+        <!-- กล่องด้านขวา -->
         <main class="right-column">
             <section class="card header-card">
-                <!-- ใส่ชื่อและข้อมูลส่วนตัว -->
-                <h1>[วรเมธ ทะวงษา]</h1>
-                <p class="subtitle">นักศึกษาสาขาวิทยาการคอมพิวเตอร์ | [ชั้นปีที่ 2]</p>
+                <h1>วรเมธ ทะวงษา</h1>
+                <p class="subtitle">
+                    <span class="status-dot"></span>
+                    นักศึกษาสาขาวิทยาการคอมพิวเตอร์ | ชั้นปีที่ 2
+                </p>
             </section>
-                <!-- ใส่หรือเปลี่ยนทักษะ -->
+
             <section class="card">
                 <h2 class="section-title">SKILLS / ทักษะความสามารถ</h2>
                 <div class="skills-list">
                     <span class="skill-tag">HTML / CSS</span>
                     <span class="skill-tag">JavaScript</span>
                     <span class="skill-tag">Python</span>
-                    <span class="skill-tag">Git & GitHub</span>
-                    <span class="skill-tag">นอนเป็นรูปตัว X</span>
-                    <span class="skill-tag">[ทักษะอื่นๆ]</span>
+                    <span class="skill-tag">Git &amp; GitHub</span>
+                    <span class="skill-tag">Video Editing</span>
                 </div>
             </section>
 
-             <!-- ชื่อชื่อมหาวิทยาลัย / คณะ / สาขาวิชา / ชั้นปี -->
             <section class="card">
                 <h2 class="section-title">EDUCATION / การศึกษา</h2>
                 <div class="timeline-item">
-                    <h3>มรภ. วิทยาการคอมพิวเตอร์</h3>
-                    <p>กำลังศึกษาชั้นปีที่ [ชั้นปีที่ 2]</p>
+                    <h3>มหาวิทยาลัยราชภัฏอุดรธานี คณะวิทยาศาสตร์</h3>
+                    <p>สาขาวิทยาการคอมพิวเตอร์ | กำลังศึกษาชั้นปีที่ 2</p>
                 </div>
                 <div class="timeline-item">
-                    <h3>โรงเรียนวิทคารทุ่งฝน</h3>
-                    <p>แผนการเรียน วิทย์-คณิต</p>
+                    <h3>โรงเรียนทุ่งฝนวิทยาคาร</h3>
+                    <p>สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลาย</p>
                 </div>
             </section>
         </main>
